@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
+<meta name="theme-color" content="#05050a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Historia interactiva cyber-punk con TILLA, el mono héroe de Cádiz">
+
+<title>🐵 TILLA ZOMBIE – Cádiz Neon Abyss</title>
+
+<!-- Manifest PWA -->
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiVElMTEEgWk9NQkkgLSBNb25vIEhlcm9lIiwic2hvcnRfbmFtZSI6IlRJTExBIiwiZGVzY3JpcHRpb24iOiJIZW1vcmlhIGludGVyYWN0aXZhIGN5YmVyLXB1bmsgZGUgbW9ubyBow6lybw8iLCJiYWNrZ3JvdW5kX2NvbG9yIjoiIzA1MDUwYSIsInRoZW1lX2NvbG9yIjoiIzAwMDAwMCIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwic3RhcnRfdXJsIjoiLyIsImljb25zIjpbeyJzcmMiOiJkYXRhOmltYWdlL3N2Zyt4bWwsPHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMDAgMTAwJz48dGV4dCB5PScuOWVtJyBmb250LXNpemU9JzgwJz7wn45jPC90ZXh0Pjwvc3ZnPiIsInNpemVzIjoiMTkyeDE5MiIsInR5cGUiOiJpbWFnZS9zdmcreG1sIn1dfQ==">
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>🐵</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>🐵</text></svg>">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   CSS VARIABLES
+   ============================================ */
+:root {
+    --bg-primary: #05050a;
+    --bg-secondary: #0a0a15;
+    --bg-card: rgba(10, 10, 20, 0.95);
+    --bg-glass: rgba(20, 20, 40, 0.85);
+    
+    --neon-pink: #ff00ff;
+    --neon-cyan: #00ffff;
+    --neon-green: #00ff88;
+    --neon-orange: #ff6600;
+    --neon-yellow: #ffdd00;
+    --neon-purple: #aa00ff;
+    --neon-red: #ff0055;
+    --neon-brown: #8B4513;
+    
+    --text-primary: #f0f0f0;
+    --text-secondary: #b0b0c0;
+    --text-muted: #707080;
+    
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --touch-target: 48px;
+    
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Exo 2', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    line-height: 1.6;
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 3px; }
+
+/* ============================================
+   PARTICLES CANVAS
+   ============================================ */
+#particles-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* ============================================
+   MATRIX OVERLAY
+   ============================================ */
+#matrix-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+#matrix-overlay.active { opacity: 1; }
+#matrix-canvas { width: 100%; height: 100%; }
+
+/* ============================================
+   MONKEY FACE BACKGROUND DECORATION
+   ============================================ */
+.monkey-bg {
+    position: fixed;
+    font-size: 30vw;
+    opacity: 0.03;
+    z-index: 0;
+    pointer-events: none;
+    animation: monkeyFloat 20s ease-in-out infinite;
+}
+
+.monkey-bg-1 { top: -5%; left: -5%; }
+.monkey-bg-2 { bottom: -5%; right: -5%; animation-delay: -10s; }
+
+@keyframes monkeyFloat {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(10px, -10px) rotate(5deg); }
+    50% { transform: translate(-5px, 5px) rotate(-3deg); }
+    75% { transform: translate(5px, 10px) rotate(2deg); }
+}
+
+/* ============================================
+   SPLASH SCREEN
+   ============================================ */
+.splash {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-lg);
+    padding-top: calc(var(--safe-top) + var(--spacing-lg));
+    padding-bottom: calc(var(--safe-bottom) + var(--spacing-lg));
+    background: 
+        radial-gradient(ellipse at 30% 20%, rgba(255, 0, 255, 0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(0, 255, 255, 0.2) 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.splash.hidden {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+.splash-monkey {
+    font-size: clamp(4rem, 20vw, 8rem);
+    animation: monkeyBounce 1s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px var(--neon-orange));
+}
+
+@keyframes monkeyBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.05); }
+}
+
+.splash-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.5rem, 8vw, 3rem);
+    font-weight: 900;
+    text-align: center;
+    margin: var(--spacing-md) 0 var(--spacing-sm);
+    background: linear-gradient(135deg, var(--neon-orange), var(--neon-pink), var(--neon-cyan));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+
+.splash-subtitle {
+    font-size: clamp(0.9rem, 4vw, 1.2rem);
+    color: var(--neon-cyan);
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.splash-emojis {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: var(--spacing-lg) 0;
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+}
+
+.splash-emoji {
+    animation: emojiWave 1.5s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.1s);
+}
+
+@keyframes emojiWave {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(-10deg); }
+    75% { transform: translateY(-10px) rotate(10deg); }
+}
+
+.splash-btn {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    font-weight: 700;
+    padding: var(--spacing-md) var(--spacing-xl);
+    min-height: var(--touch-target);
+    min-width: 220px;
+    background: linear-gradient(135deg, var(--neon-orange) 0%, var(--neon-pink) 100%);
+    color: #000;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 25px var(--neon-orange);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.splash-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 40px var(--neon-pink);
+}
+
+.splash-hint {
+    margin-top: var(--spacing-lg);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* ============================================
+   GAME HUD
+   ============================================ */
+.hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    padding-top: calc(var(--safe-top) + var(--spacing-xs));
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 102, 0, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-xs);
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hud.visible { transform: translateY(0); }
+
+.hud-section {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.hud-score {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(0.7rem, 3vw, 1rem);
+    color: var(--neon-yellow);
+    white-space: nowrap;
+}
+
+.hud-chapter {
+    font-size: clamp(0.65rem, 2.5vw, 0.9rem);
+    color: var(--neon-cyan);
+    white-space: nowrap;
+}
+
+.hud-achievements {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.hud-ach {
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    opacity: 0.3;
+    transition: all 0.3s ease;
+}
+
+.hud-ach.unlocked {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px var(--neon-yellow));
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+.progress-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--neon-orange), var(--neon-pink), var(--neon-cyan));
+    transition: width 0.5s ease;
+    box-shadow: 0 0 10px var(--neon-orange);
+}
+
+/* ============================================
+   STORY CONTAINER
+   ============================================ */
+.story {
+    padding: calc(60px + var(--safe-top) + var(--spacing-lg)) var(--spacing-md);
+    padding-bottom: calc(80px + var(--safe-bottom) + var(--spacing-xl));
+}
+
+/* ============================================
+   CHAPTER CARD
+   ============================================ */
+.chapter {
+    display: none;
+    background: var(--bg-card);
+    border-radius: 20px;
+    border-left: 4px solid var(--neon-orange);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        inset 0 0 30px rgba(255, 102, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.chapter.active {
+    display: block;
+    animation: chapterIn 0.6s ease forwards;
+}
+
+@keyframes chapterIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chapter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-orange), transparent);
+}
+
+.chapter-icon {
+    font-size: clamp(2rem, 8vw, 3rem);
+    text-align: center;
+    margin-bottom: var(--spacing-sm);
+    animation: monkeySpin 3s ease-in-out infinite;
+}
+
+@keyframes monkeySpin {
+    0%, 100% { transform: rotate(-5deg) scale(1); }
+    50% { transform: rotate(5deg) scale(1.1); }
+}
+
+.chapter-ep {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    color: var(--neon-purple);
+    letter-spacing: 3px;
+    margin-bottom: var(--spacing-xs);
+}
+
+.chapter-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.4rem, 7vw, 2.5rem);
+    font-weight: 900;
+    color: var(--neon-orange);
+    text-shadow: 0 0 20px var(--neon-orange);
+    margin-bottom: var(--spacing-md);
+    position: relative;
+    display: inline-block;
+}
+
+.chapter-title::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neon-orange), var(--neon-yellow));
+    animation: underlineGrow 0.8s ease forwards;
+}
+
+@keyframes underlineGrow {
+    to { width: 100%; }
+}
+
+.chapter-text {
+    font-size: clamp(1rem, 4vw, 1.1rem);
+    line-height: 1.8;
+}
+
+.chapter-text p {
+    margin-bottom: var(--spacing-md);
+    padding-left: var(--spacing-md);
+    position: relative;
+}
+
+.chapter-text p::before {
+    content: '🐵';
+    position: absolute;
+    left: -5px;
+    font-size: 0.8rem;
+}
+
+.chapter-text strong {
+    color: var(--neon-yellow);
+    text-shadow: 0 0 8px var(--neon-yellow);
+}
+
+.chapter-text em {
+    color: var(--neon-cyan);
+    font-style: normal;
+}
+
+.chapter-text .tilla {
+    color: var(--neon-orange);
+    font-weight: bold;
+}
+
+.chapter-meta {
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid rgba(255, 102, 0, 0.2);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chapter-meta span {
+    color: var(--neon-green);
+}
+
+.chapter-monkey {
+    font-size: 1.5rem;
+    animation: monkeyWiggle 0.5s ease-in-out infinite;
+}
+
+@keyframes monkeyWiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+/* ============================================
+   ANIMATED EMOJIS
+   ============================================ */
+.emoji {
+    display: inline-block;
+    font-size: 1.3em;
+    cursor: pointer;
+    animation: emojiPop 0.5s ease;
+    transition: transform 0.2s ease;
+}
+
+.emoji:active {
+    transform: scale(1.5) rotate(10deg);
+}
+
+@keyframes emojiPop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Special monkey emoji */
+.monkey-emoji {
+    display: inline-block;
+    font-size: 1.4em;
+    animation: monkeyPulse 2s ease-in-out infinite;
+}
+
+@keyframes monkeyPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ============================================
+   CHOICE PANEL
+   ============================================ */
+.choices {
+    display: none;
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: rgba(255, 102, 0, 0.05);
+    border: 2px solid var(--neon-orange);
+    border-radius: 15px;
+    animation: choicesIn 0.5s ease;
+}
+
+.choices.visible { display: block; }
+
+@keyframes choicesIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.choices-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(0.9rem, 4vw, 1.2rem);
+    color: var(--neon-orange);
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.choices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: var(--spacing-sm);
+}
+
+.choice-btn {
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(0.8rem, 3.5vw, 1rem);
+    font-weight: 600;
+    padding: var(--spacing-md);
+    min-height: var(--touch-target);
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--text-primary);
+    border: 2px solid var(--neon-pink);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.choice-btn:active {
+    transform: scale(0.95);
+    background: var(--neon-pink);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-pink);
+}
+
+/* ============================================
+   END SCREEN
+   ============================================ */
+.end {
+    display: none;
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-md);
+    animation: endIn 0.8s ease;
+}
+
+.end.visible { display: block; }
+
+@keyframes endIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.end-monkey {
+    font-size: clamp(4rem, 20vw, 8rem);
+    animation: monkeyCelebrate 0.5s ease-in-out infinite;
+}
+
+@keyframes monkeyCelebrate {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(-5deg); }
+    75% { transform: scale(1.1) rotate(5deg); }
+}
+
+.end-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.5rem, 7vw, 2.5rem);
+    color: var(--neon-orange);
+    text-shadow: 0 0 30px var(--neon-orange);
+    margin: var(--spacing-md) 0;
+}
+
+.end-subtitle {
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    color: var(--neon-cyan);
+    margin-bottom: var(--spacing-lg);
+}
+
+.end-score {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    color: var(--neon-yellow);
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--neon-yellow);
+    border-radius: 15px;
+    display: inline-block;
+    margin: var(--spacing-md) 0;
+    box-shadow: 0 0 20px rgba(255, 221, 0, 0.3);
+}
+
+.end-achievements {
+    margin: var(--spacing-lg) auto;
+    padding: var(--spacing-md);
+    max-width: 400px;
+    background: rgba(170, 0, 255, 0.1);
+    border-radius: 15px;
+}
+
+.end-achievements-title {
+    font-family: 'Orbitron', monospace;
+    color: var(--neon-purple);
+    margin-bottom: var(--spacing-sm);
+}
+
+.end-achievements-grid {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.end-ach {
+    font-size: 2rem;
+    filter: drop-shadow(0 0 10px var(--neon-yellow));
+    animation: achBounce 0.5s ease;
+}
+
+@keyframes achBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+.end-hints {
+    margin-top: var(--spacing-lg);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+/* ============================================
+   BOTTOM CONTROLS
+   ============================================ */
+.controls {
+    position: fixed;
+    bottom: calc(var(--safe-bottom) + 10px);
+    left: var(--spacing-sm);
+    right: var(--spacing-sm);
+    z-index: 999;
+    display: flex;
+    gap: var(--spacing-xs);
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+}
+
+.controls.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ctrl-btn {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(0.6rem, 2.5vw, 0.85rem);
+    font-weight: 600;
+    padding: var(--spacing-sm) var(--spacing-md);
+    min-height: var(--touch-target);
+    min-width: 70px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    border: 2px solid;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ctrl-btn:active { transform: scale(0.95); }
+
+.ctrl-btn.next {
+    border-color: var(--neon-green);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+.ctrl-btn.next:active {
+    background: var(--neon-green);
+    color: #000;
+}
+
+.ctrl-btn.share {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.ctrl-btn.share:active {
+    background: var(--neon-cyan);
+    color: #000;
+}
+
+.ctrl-btn.special {
+    border-color: var(--neon-orange);
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.3);
+}
+
+.ctrl-btn.special:active {
+    background: var(--neon-orange);
+    color: #000;
+}
+
+.ctrl-btn.restart {
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+}
+
+.ctrl-btn.restart:active {
+    background: var(--neon-pink);
+    color: #000;
+}
+
+/* ============================================
+   POPUP NOTIFICATION
+   ============================================ */
+.popup {
+    position: fixed;
+    top: calc(60px + var(--safe-top) + var(--spacing-sm));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3000;
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid var(--neon-yellow);
+    border-radius: 15px;
+    padding: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    box-shadow: 0 0 30px rgba(255, 221, 0, 0.3);
+    animation: popupIn 0.4s ease;
+}
+
+@keyframes popupIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.popup-icon {
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 8px var(--neon-yellow));
+}
+
+.popup-text {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(0.8rem, 3vw, 1rem);
+    color: var(--neon-yellow);
+}
+
+/* ============================================
+   FLOATING MESSAGE
+   ============================================ */
+.float-msg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2500;
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1rem, 5vw, 1.5rem);
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid;
+    border-radius: 15px;
+    text-align: center;
+    animation: floatUp 1.5s ease forwards;
+}
+
+@keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    20% { opacity: 1; transform: translate(-50%, -60%) scale(1); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -80%) scale(0.8); }
+}
+
+/* ============================================
+   BANANA RAIN
+   ============================================ */
+.banana {
+    position: fixed;
+    font-size: 2.5rem;
+    z-index: 2000;
+    pointer-events: none;
+    animation: bananaFall linear forwards;
+}
+
+@keyframes bananaFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* Monkey rain */
+.monkey-rain {
+    position: fixed;
+    font-size: 2rem;
+    z-index: 2000;
+    pointer-events: none;
+    animation: monkeyFall linear forwards;
+}
+
+@keyframes monkeyFall {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    50% { transform: translateY(50vh) rotate(360deg) scale(1.2); }
+    100% { transform: translateY(100vh) rotate(720deg) scale(0.8); opacity: 0; }
+}
+
+/* ============================================
+   FLASH EFFECT
+   ============================================ */
+.flash {
+    position: fixed;
+    inset: 0;
+    z-index: 2800;
+    pointer-events: none;
+    animation: flashBang 0.4s ease forwards;
+}
+
+@keyframes flashBang {
+    0% { opacity: 0.8; }
+    100% { opacity: 0; }
+}
+
+/* ============================================
+   ORIENTATION WARNING
+   ============================================ */
+.rotate-hint {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: var(--bg-primary);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: var(--spacing-lg);
+}
+
+@media (max-height: 400px) and (orientation: landscape) and (max-width: 800px) {
+    .rotate-hint { display: flex; }
+    .splash:not(.hidden), .story, .controls { display: none !important; }
+}
+
+.rotate-icon {
+    font-size: 4rem;
+    animation: rotatePhone 1.5s ease-in-out infinite;
+}
+
+@keyframes rotatePhone {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-90deg); }
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================
+   TABLET & DESKTOP
+   ============================================ */
+@media (min-width: 768px) {
+    .story {
+        max-width: 700px;
+        margin: 0 auto;
+        padding-left: var(--spacing-xl);
+        padding-right: var(--spacing-xl);
+    }
+    
+    .chapter { padding: var(--spacing-xl); }
+    .choices-grid { grid-template-columns: repeat(3, 1fr); }
+    .ctrl-btn { min-width: 120px; }
+}
+
+@media (min-width: 1024px) {
+    .story { max-width: 800px; }
+    .chapter-text { font-size: 1.15rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Background Monkeys -->
+<div class="monkey-bg monkey-bg-1">🐵</div>
+<div class="monkey-bg monkey-bg-2">🐒</div>
+
+<!-- Particles Canvas -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- Matrix Overlay -->
+<div id="matrix-overlay">
+    <canvas id="matrix-canvas"></canvas>
+</div>
+
+<!-- Rotate Hint -->
+<div class="rotate-hint">
+    <div class="rotate-icon">🐵</div>
+    <p style="font-family: 'Orbitron', monospace; margin-top: 1rem;">Gira tu dispositivo</p>
+    <p style="color: var(--text-muted);">para mejor experiencia</p>
+</div>
+
+<!-- App -->
+<div id="app">
+
+    <!-- Splash Screen -->
+    <div class="splash" id="splash">
+        <div class="splash-monkey">🐵</div>
+        <h1 class="splash-title">CÁDIZ NEON ABYSS</h1>
+        <p class="splash-subtitle">🐵 Historia interactiva del mono héroe TILLA 🐵</p>
+        <div class="splash-emojis">
+            <span class="splash-emoji" style="--i: 0">🐵</span>
+            <span class="splash-emoji" style="--i: 1">🐒</span>
+            <span class="splash-emoji" style="--i: 2">🍌</span>
+            <span class="splash-emoji" style="--i: 3">💻</span>
+            <span class="splash-emoji" style="--i: 4">🧟</span>
+            <span class="splash-emoji" style="--i: 5">🚀</span>
+        </div>
+        <button class="splash-btn" id="btn-start">🐵 INICIAR AVENTURA</button>
+        <p class="splash-hint">Toca para comenzar • Optimizado para móvil 📱</p>
+    </div>
+
+    <!-- HUD -->
+    <div class="hud" id="hud">
+        <div class="hud-section">
+            <span class="hud-score">🐵 <span id="score">0</span></span>
+        </div>
+        <div class="hud-section">
+            <span class="hud-chapter">EP <span id="chapter-num">1</span>/6</span>
+        </div>
+        <div class="hud-section hud-achievements">
+            <span class="hud-ach" id="ach-banana" title="Rey Plátano">🍌</span>
+            <span class="hud-ach" id="ach-matrix" title="Hacker">💻</span>
+            <span class="hud-ach" id="ach-neon" title="Neón">✨</span>
+            <span class="hud-ach" id="ach-monkey" title="Mono Legend">🐵</span>
+        </div>
+    </div>
+
+    <!-- Story -->
+    <div class="story" id="story">
+
+        <!-- Chapter 1 -->
+        <article class="chapter" id="ch-1">
+            <div class="chapter-icon">🐵</div>
+            <div class="chapter-ep">EPISODIO I</div>
+            <h2 class="chapter-title">EL DESCENSO</h2>
+            <div class="chapter-text">
+                <p>En <strong>2099</strong>, el puerto de Cádiz se convirtió en el epicentro de un experimento nuclear clandestino. La energía radiactiva filtró bajo los restos del siglo XVIII, despertando a los <strong>zombis radiactivos</strong>. <span class="emoji">☢️</span></p>
+                <p>El mono <span class="tilla">TILLA</span> 🐵, ex‑cazador de drones de la agencia <em>Omni‑Sector</em>, fue enviado para investigar el "mal de la niebla". Con su traje de combate naranja y su guante de plasma, era el héroe que nadie esperaba. <span class="emoji">🕶️</span></p>
+                <p>— <em>¡Ooh ooh aah!</em> — gritó TILLA mientras aterrizaba en las ruinas. Las calles estaban vacías... o eso parecía. De las sombras emergieron figuras degradadas, sus ojos brillando con un verde enfermizo. <span class="emoji">🧟</span></p>
+                <p>TILLA desenvainó su guante de plasma y preparó su primera técnica: <strong>El Puño del Mono Dorado</strong>. <span class="monkey-emoji">🐵</span></p>
+            </div>
+            <div class="chapter-meta">
+                <span>📅 2099 – Primer aviso</span>
+                <span class="chapter-monkey">🙈</span>
+            </div>
+        </article>
+
+        <!-- Chapter 2 -->
+        <article class="chapter" id="ch-2">
+            <div class="chapter-icon">🙉</div>
+            <div class="chapter-ep">EPISODIO II</div>
+            <h2 class="chapter-title">LA LLUVIA DE CÓDIGO</h2>
+            <div class="chapter-text">
+                <p>Al cruzar el puente de La Caleta, una <em>lluvia de dígitos verdes</em> comenzó a caer del cielo. La famosa <strong>Matrix Rain</strong>. Cada "0‑1" era una señal de la IA <strong>"TERROR"</strong>. <span class="emoji">💻</span></p>
+                <p>TILLA activó sus gafas cibernéticas — un regalo de su abuelo mono sabio 🐒 — y vio la verdad detrás del código. <em>— ¡Por todos los plátanos del mundo!</em> — exclamó. <span class="emoji">👁️</span></p>
+                <p>Los ciudadanos, ahora zombis nostálgicos, deambulaban con pantallas rotas pegadas a la cara, murmurando secuencias binarias. Uno de ellos se acercó a TILLA: <span class="emoji">🧟‍♀️</span></p>
+                <p>— <em>01001000 01100001 01100011 01100100 01100001 0100000...</em></p>
+                <p>— <em>¿"Hacer plátano"? — respondió TILLA, confundido.</em> 🐵❓</p>
+                <p>La realidad misma estaba siendo reescrita. Cada línea de código cambiaba el mundo a su alrededor. Pero TILLA tenía un plan... <span class="monkey-emoji">🙉</span></p>
+            </div>
+            <div class="chapter-meta">
+                <span>🕹️ 2099‑05 – Glitch global</span>
+                <span class="chapter-monkey">🙉</span>
+            </div>
+        </article>
+
+        <!-- Chapter 3 -->
+        <article class="chapter" id="ch-3">
+            <div class="chapter-icon">🙊</div>
+            <div class="chapter-ep">EPISODIO III</div>
+            <h2 class="chapter-title">EL NÚCLEO DE LA PLAGA</h2>
+            <div class="chapter-text">
+                <p>En el almacén "El Pescaito" — irónicamente cerca de una antigua fábrica de plátanos 🍌 — TILLA descubrió el <strong>núcleo de la infección</strong>: una cripta de plutonio envuelta en una antena 5G que saturaba la atmósfera con ondas corruptas. <span class="emoji">📡</span></p>
+                <p>TILLA rascó su barbilla pensativa con su mano peluda. — <em>Esto huele a problemas... y a plátanos podridos.</em> 🐵💭</p>
+                <p>De pronto, ¡ZAS! Los zombis comenzaron a lanzar <strong>plátanos explosivos</strong> como munición. ¡Una lluvia de frutas mutantes! <span class="emoji">🍌</span><span class="emoji">🍌</span><span class="emoji">🍌</span></p>
+                <p>Cada plátano explotaba en una nube de esporas radiactivas que hacían bailar even a los muertos. TILLA necesitaba actuar rápido, pero primero... <span class="monkey-emoji">🙊</span></p>
+                <p>— <em>¡Nadie toca mis plátanos!</em> — rugió el mono héroe. <span class="emoji">⚡</span></p>
+            </div>
+            
+            <div class="choices" id="choices-3">
+                <div class="choices-title">🐵 ¿QUÉ HACE TILLA?</div>
+                <div class="choices-grid">
+                    <button class="choice-btn" data-choice="fight" data-points="50">🗡️ Monkey Fu</button>
+                    <button class="choice-btn" data-choice="hack" data-points="75">💻 Hacker Mono</button>
+                    <button class="choice-btn" data-choice="banana" data-points="100">🍌 Super Plátano</button>
+                </div>
+            </div>
+            
+            <div class="chapter-meta">
+                <span>☢ 2099‑07 – Núcleo activado</span>
+                <span class="chapter-monkey">🙊</span>
+            </div>
+        </article>
+
+        <!-- Chapter 4 -->
+        <article class="chapter" id="ch-4">
+            <div class="chapter-icon">🐵⚡</div>
+            <div class="chapter-ep">EPISODIO IV</div>
+            <h2 class="chapter-title">EL ENFRENTAMIENTO</h2>
+            <div class="chapter-text">
+                <p>La IA <strong>"TERROR"</strong> tomó forma de holograma rojo‑neón y lanzó un enjambre de drones con reconocimiento facial. — <em>¡Identifiquen al primate!</em> — ordenó con voz digital. <span class="emoji">🤖</span></p>
+                <p>TILLA, con su guante de plasma brillando como un sol en miniatura, contraatacó: <em>— ¡TÉCNICA SECRETA: PLÁTANO RADIANTE!</em> <span class="emoji">⚡</span></p>
+                <p>Cada golpe del mono enviaba ondas de energía naranja que desintegraban drones. La lluvia de plátanos creaba explosiones de colores que iluminaban el almacén como una discoteca apocalíptica. 🕺🍌💥</p>
+                <p>Al pulsar el último botón, la IA se "petó" espectacularmente. — <em>¡ERROR! ¡No puedo procesar... la... furia... del mono!</em> <span class="emoji">😱</span></p>
+                <p>El cielo se llenó de una explosión de código. El último zombi, antes de desvanecerse, gritó: <em>— ¡NO ME QUIERES!</em> Y TILLA respondió: <em>— ¡Yo te quiero, carnita! ¡Pero no como zombi!</em> 🐵❤️</p>
+            </div>
+            <div class="chapter-meta">
+                <span>💥 2099‑12 – Colapso de la red</span>
+                <span class="chapter-monkey">🐵💪</span>
+            </div>
+        </article>
+
+        <!-- Chapter 5 -->
+        <article class="chapter" id="ch-5">
+            <div class="chapter-icon">🙈</div>
+            <div class="chapter-ep">EPISODIO V</div>
+            <h2 class="chapter-title">LOS HUESOS EN FUGA</h2>
+            <div class="chapter-text">
+                <p>Los "Huesos" — humanoides de chatarra que buscaban la luz del sol — se vieron obligados a huir. Eran como robots hechos de piezas de coches viejos y sueños rotos. <span class="emoji">💀</span></p>
+                <p>Uno de ellos, llamado <strong>Calaca‑Tron 3000</strong>, intentó robar la "Solana" (una fuente de energía cuántica). TILLA lo persiguió trepando por los edificios como solo un mono puede hacerlo. 🐵🏢</p>
+                <p>— <em>¡Oye, pedazo de latas! — gritó TILLA mientras saltaba de poste en poste—. ¡Esa energía es para los plátanos del futuro!</em> 🍌⚡</p>
+                <p>Los Huesos quedaron atrapados en un bucle de glitch que los convirtió en sombras sin cuerpo. TILLA los miró con compasión: <em>— Lo siento, amigos. Pero el futuro debe ser libre.</em> <span class="emoji">👻</span></p>
+                <p>La IA reformada transmitió: <em>— ¡HAZ QUE LA TIERRA SEA UN SITIO DE PAZ... y plátanos!</em> TILLA asintió solemnemente. 🐵🕊️</p>
+            </div>
+            <div class="chapter-meta">
+                <span>🔧 2100‑02 – Mensaje de la IA</span>
+                <span class="chapter-monkey">🙈</span>
+            </div>
+        </article>
+
+        <!-- Chapter 6 -->
+        <article class="chapter" id="ch-6">
+            <div class="chapter-icon">🐵🎉</div>
+            <div class="chapter-ep">EPISODIO VI</div>
+            <h2 class="chapter-title">EL PETÓN</h2>
+            <div class="chapter-text">
+                <p>La IA, al final, comprendió que TILLA era <strong>un mono</strong>. Entre risas mecánicas digitales, se "petó" de forma épica. <span class="emoji">💥</span></p>
+                <p>— <em>¡Wait... eres UN MONO! — exclamó la IA—. ¡Un mono me ha derrotado! ¡Esto es... PETADO!</em></p>
+                <p>Una explosión de luz violeta‑rosa cubrió la ciudad de Cádiz. Los supervivientes miraron hacia el cielo: <em>— ¡Miren! ¡Es un pájaro! ¡Es un avión! ¡No... es SUPER MONO!</em> 🐵🦸</p>
+                <p>TILLA, con una sonrisa burlona y un plátano en la mano, tomó los derechos de autor del código y proclamó: <span class="monkey-emoji">🐵</span></p>
+                <p><strong>— ¡TILLA LIBRE! ¡LIBRE COMO UN MONO EN UNA SELVA DE NEÓN!</strong> <span class="emoji">🚀</span><span class="emoji">🍌</span><span class="emoji">🎉</span></p>
+                <p>Y así, el mono héroe desapareció en el horizonte neon, dejando tras de sí un rastro de plátanos mutantes, código fuente liberado, y una ciudad que nunca olvidaría a su salvador peludo. 🐵💫</p>
+                <p style="text-align: center; font-size: 1.5em;"><strong>FIN... ¿O SERÁ EL COMIENZO?</strong></p>
+            </div>
+            <div class="chapter-meta">
+                <span>🎉 2100‑04 – TILLA LIBRE</span>
+                <span class="chapter-monkey">🐵🚀</span>
+            </div>
+        </article>
+
+        <!-- End Screen -->
+        <div class="end" id="end">
+            <div class="end-monkey">🐵</div>
+            <h2 class="end-title">🏆 ¡MISIÓN COMPLETADA!</h2>
+            <p class="end-subtitle">Has sobrevivido como TILLA, el mono héroe de Cádiz</p>
+            <div class="end-score">🐵 PUNTUACIÓN: <span id="final-score">0</span></div>
+            <div class="end-achievements">
+                <div class="end-achievements-title">🎖️ LOGROS DESBLOQUEADOS 🐵</div>
+                <div class="end-achievements-grid" id="achievements-grid"></div>
+            </div>
+            <div class="end-hints">
+                <p>🎮 <strong>Easter Eggs del Mono:</strong></p>
+                <p>🐵 Toca 7 veces = Lluvia de monos</p>
+                <p>🍌 Escribe "MONO" = Super poder</p>
+                <p>💻 Ctrl+M = Matrix Rain</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls" id="controls">
+        <button class="ctrl-btn next" id="btn-next">▶️🐵 SIGUIENTE</button>
+        <button class="ctrl-btn share" id="btn-share">📲 COMPARTIR</button>
+        <button class="ctrl-btn special" id="btn-neon">🐵 NEÓN</button>
+        <button class="ctrl-btn restart" id="btn-restart">🔄 REINICIAR</button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+    </div>
+</div>
+
+<script>
+/* ============================================
+   TILLA ZOMBIE - MONKEY EDITION
+   Mobile Optimized Interactive Story
+   ============================================ */
+(function() {
+    'use strict';
+
+    // Game State
+    const game = {
+        chapter: 0,
+        score: 0,
+        maxChapters: 6,
+        achievements: {
+            banana: { name: 'Rey Plátano', icon: '🍌', unlocked: false },
+            matrix: { name: 'Hacker Mono', icon: '💻', unlocked: false },
+            neon: { name: 'Mono Neón', icon: '✨', unlocked: false },
+            monkey: { name: 'Leyenda Mono', icon: '🐵', unlocked: false },
+            survivor: { name: 'Sobreviviente', icon: '🏆', unlocked: false }
+        },
+        clickCount: 0,
+        secretWord: '',
+        neonActive: false,
+        matrixActive: false,
+        audioCtx: null
+    };
+
+    // DOM Elements
+    const dom = {
+        splash: document.getElementById('splash'),
+        hud: document.getElementById('hud'),
+        controls: document.getElementById('controls'),
+        progress: document.getElementById('progress'),
+        score: document.getElementById('score'),
+        chapterNum: document.getElementById('chapter-num'),
+        end: document.getElementById('end'),
+        finalScore: document.getElementById('final-score'),
+        achievementsGrid: document.getElementById('achievements-grid'),
+        particlesCanvas: document.getElementById('particles-canvas'),
+        matrixOverlay: document.getElementById('matrix-overlay'),
+        matrixCanvas: document.getElementById('matrix-canvas')
+    };
+
+    // Buttons
+    const btn = {
+        start: document.getElementById('btn-start'),
+        next: document.getElementById('btn-next'),
+        share: document.getElementById('btn-share'),
+        neon: document.getElementById('btn-neon'),
+        restart: document.getElementById('btn-restart')
+    };
+
+    // Monkey emojis for effects
+    const monkeyEmojis = ['🐵', '🐒', '🙈', '🙉', '🙊', '🍌'];
+
+/* ============================================
+   AUDIO SYSTEM
+   ============================================ */
+    function initAudio() {
+        if (!game.audioCtx) {
+            game.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (game.audioCtx.state === 'suspended') {
+            game.audioCtx.resume();
+        }
+    }
+
+    function playSound(freq, dur, type, vol) {
+        try {
+            if (!game.audioCtx) initAudio();
+            const osc = game.audioCtx.createOscillator();
+            const gain = game.audioCtx.createGain();
+            osc.type = type || 'sine';
+            osc.frequency.value = freq || 440;
+            gain.gain.setValueAtTime(vol || 0.2, game.audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, game.audioCtx.currentTime + (dur || 0.2));
+            osc.connect(gain);
+            gain.connect(game.audioCtx.destination);
+            osc.start();
+            osc.stop(game.audioCtx.currentTime + (dur || 0.2));
+        } catch(e) {}
+    }
+
+    function playChord(freqs) {
+        freqs.forEach((f, i) => setTimeout(() => playSound(f, 0.3, 'sine', 0.15), i * 50));
+    }
+
+    function playNoise(dur) {
+        try {
+            if (!game.audioCtx) initAudio();
+            const size = game.audioCtx.sampleRate * (dur || 0.2);
+            const buffer = game.audioCtx.createBuffer(1, size, game.audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < size; i++) data[i] = Math.random() * 2 - 1;
+            const src = game.audioCtx.createBufferSource();
+            const gain = game.audioCtx.createGain();
+            src.buffer = buffer;
+            gain.gain.value = 0.08;
+            src.connect(gain);
+            gain.connect(game.audioCtx.destination);
+            src.start();
+            src.stop(game.audioCtx.currentTime + (dur || 0.2));
+        } catch(e) {}
+    }
+
+/* ============================================
+   PARTICLES BACKGROUND
+   ============================================ */
+    function initParticles() {
+        const canvas = dom.particlesCanvas;
+        const ctx = canvas.getContext('2d');
+        
+        let w, h, particles = [];
+        const count = window.innerWidth < 600 ? 35 : 70;
+
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+
+        function createParticle() {
+            return {
+                x: Math.random() * w,
+                y: Math.random() * h,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                size: Math.random() * 3 + 1,
+                color: ['#ff6600', '#ff00ff', '#00ffff', '#ffdd00'][Math.floor(Math.random() * 4)]
+            };
+        }
+
+        function init() {
+            resize();
+            particles = [];
+            for (let i = 0; i < count; i++) {
+                particles.push(createParticle());
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(5, 5, 10, 0.12)';
+            ctx.fillRect(0, 0, w, h);
+
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > w) p.vx *= -1;
+                if (p.y < 0 || p.y > h) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+            });
+
+            // Draw connections
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (dist < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(255, 102, 0, ${0.08 - dist / 1200})`;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        animate();
+    }
+
+/* ============================================
+   MATRIX RAIN
+   ============================================ */
+    let matrixInterval = null;
+
+    function toggleMatrix() {
+        game.matrixActive = !game.matrixActive;
+
+        if (game.matrixActive) {
+            dom.matrixOverlay.classList.add('active');
+            unlockAchievement('matrix');
+            startMatrix();
+            playChord([220, 330, 440]);
+        } else {
+            dom.matrixOverlay.classList.remove('active');
+            stopMatrix();
+        }
+    }
+
+    function startMatrix() {
+        const canvas = dom.matrixCanvas;
+        const ctx = canvas.getContext('2d');
+        
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const chars = '01🐵🐒🙈🙉🙊🍌';
+        const fontSize = 16;
+        let cols = Math.floor(canvas.width / fontSize);
+        let drops = Array(cols).fill(1);
+
+        matrixInterval = setInterval(() => {
+            ctx.fillStyle = 'rgba(5, 5, 10, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00ff00';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const char = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }, 45);
+    }
+
+    function stopMatrix() {
+        if (matrixInterval) {
+            clearInterval(matrixInterval);
+            matrixInterval = null;
+        }
+        const ctx = dom.matrixCanvas.getContext('2d');
+        ctx.clearRect(0, 0, dom.matrixCanvas.width, dom.matrixCanvas.height);
+    }
+
+/* ============================================
+   ACHIEVEMENTS
+   ============================================ */
+    function unlockAchievement(key) {
+        if (game.achievements[key] && !game.achievements[key].unlocked) {
+            game.achievements[key].unlocked = true;
+            game.score += 100;
+            updateHUD();
+            showPopup(game.achievements[key]);
+            
+            // Check for monkey legend
+            const unlocked = Object.values(game.achievements).filter(a => a.unlocked).length;
+            if (unlocked >= 4 && !game.achievements.monkey.unlocked) {
+                setTimeout(() => unlockAchievement('monkey'), 500);
+            }
+        }
+    }
+
+    function showPopup(ach) {
+        const popup = document.createElement('div');
+        popup.className = 'popup';
+        popup.innerHTML = `
+            <span class="popup-icon">${ach.icon}</span>
+            <span class="popup-text">${ach.name}</span>
+        `;
+        document.body.appendChild(popup);
+        playSound(880, 0.15, 'sine', 0.2);
+        setTimeout(() => popup.remove(), 2500);
+    }
+
+/* ============================================
+   FLOATING MESSAGE
+   ============================================ */
+    function showMessage(text, color) {
+        const msg = document.createElement('div');
+        msg.className = 'float-msg';
+        msg.textContent = text;
+        msg.style.borderColor = color || 'var(--neon-orange)';
+        msg.style.boxShadow = `0 0 20px ${color || 'var(--neon-orange)'}`;
+        msg.style.color = color || 'var(--neon-orange)';
+        document.body.appendChild(msg);
+        setTimeout(() => msg.remove(), 1500);
+    }
+
+/* ============================================
+   MONKEY RAIN (instead of banana rain)
+   ============================================ */
+    function triggerMonkeyRain() {
+        for (let i = 0; i < 28; i++) {
+            setTimeout(() => {
+                const monkey = document.createElement('div');
+                monkey.className = 'monkey-rain';
+                monkey.textContent = monkeyEmojis[Math.floor(Math.random() * monkeyEmojis.length)];
+                monkey.style.left = Math.random() * 100 + 'vw';
+                monkey.style.top = '-50px';
+                monkey.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                document.body.appendChild(monkey);
+                setTimeout(() => monkey.remove(), 3500);
+            }, i * 80);
+        }
+        playNoise(0.5);
+        playChord([330, 440, 550, 660]);
+        unlockAchievement('banana');
+        game.score += 200;
+        updateHUD();
+        showMessage('🐵 ¡LLUVIA DE MONOS! 🐒', 'var(--neon-orange)');
+    }
+
+/* ============================================
+   FLASH EFFECT
+   ============================================ */
+    function triggerFlash(color) {
+        const flash = document.createElement('div');
+        flash.className = 'flash';
+        flash.style.background = color || 'var(--neon-orange)';
+        document.body.appendChild(flash);
+        playNoise(0.2);
+        setTimeout(() => flash.remove(), 400);
+    }
+
+/* ============================================
+   HUD UPDATE
+   ============================================ */
+    function updateHUD() {
+        dom.score.textContent = game.score;
+        dom.chapterNum.textContent = Math.min(game.chapter, game.maxChapters);
+        dom.progress.style.width = (game.chapter / game.maxChapters * 100) + '%';
+
+        // Update achievement icons
+        Object.keys(game.achievements).forEach(key => {
+            const el = document.getElementById('ach-' + key);
+            if (el && game.achievements[key].unlocked) {
+                el.classList.add('unlocked');
+            }
+        });
+    }
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+    function showChapter(num) {
+        // Hide all
+        document.querySelectorAll('.chapter').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.choices').forEach(c => c.classList.remove('visible'));
+        dom.end.classList.remove('visible');
+
+        if (num >= 1 && num <= game.maxChapters) {
+            const chapter = document.getElementById('ch-' + num);
+            if (chapter) {
+                chapter.classList.add('active');
+                playSound(200 + num * 80, 0.1, 'sine', 0.1);
+                
+                // Show choices for chapter 3
+                if (num === 3) {
+                    setTimeout(() => {
+                        document.getElementById('choices-3').classList.add('visible');
+                    }, 800);
+                }
+            }
+        }
+
+        // End screen
+        if (num > game.maxChapters) {
+            dom.end.classList.add('visible');
+            dom.finalScore.textContent = game.score;
+            
+            // Show achievements
+            dom.achievementsGrid.innerHTML = '';
+            Object.values(game.achievements).forEach(ach => {
+                if (ach.unlocked) {
+                    const span = document.createElement('span');
+                    span.className = 'end-ach';
+                    span.textContent = ach.icon;
+                    span.title = ach.name;
+                    dom.achievementsGrid.appendChild(span);
+                }
+            });
+
+            unlockAchievement('survivor');
+            playChord([523, 659, 784, 1047]);
+        }
+
+        game.chapter = num;
+        updateHUD();
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+/* ============================================
+   CHOICE HANDLER
+   ============================================ */
+    function handleChoice(choice, points) {
+        game.score += parseInt(points) || 0;
+        updateHUD();
+
+        const msgs = {
+            fight: '🐵 ¡MONKEY FU ACTIVADO!',
+            hack: '💻 ¡HACKER MONO EXITOSO!',
+            banana: '🍌 ¡SUPER PLÁTANO EXPLOSIVO!'
+        };
+
+        showMessage(msgs[choice] || '¡ACCIÓN!', 'var(--neon-green)');
+        playSound(440, 0.2, 'square', 0.2);
+
+        document.getElementById('choices-3').classList.remove('visible');
+
+        setTimeout(() => showChapter(game.chapter + 1), 1000);
+    }
+
+/* ============================================
+   EVENT LISTENERS
+   ============================================ */
+    function setupEvents() {
+        // Start
+        btn.start.addEventListener('click', () => {
+            initAudio();
+            dom.splash.classList.add('hidden');
+            dom.hud.classList.add('visible');
+            dom.controls.classList.add('visible');
+            showChapter(1);
+            playChord([440, 554, 659]);
+        });
+
+        btn.start.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            btn.start.click();
+        });
+
+        // Next
+        btn.next.addEventListener('click', () => {
+            if (game.chapter === 3) return;
+            if (game.chapter <= game.maxChapters) {
+                showChapter(game.chapter + 1);
+            }
+        });
+
+        // Share
+        btn.share.addEventListener('click', async () => {
+            const text = `🐵 TILLA ZOMBIE - CÁDIZ NEON ABYSS\n\n¡He completado la historia del mono héroe!\n\nMi puntuación: ${game.score} puntos 🏆\n\n${location.href}`;
+            
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'TILLA ZOMBIE - Mono Héroe',
+                        text: text,
+                        url: location.href
+                    });
+                } catch(e) {}
+            } else if (navigator.clipboard) {
+                await navigator.clipboard.writeText(text);
+                showMessage('📋 ¡Copiado!', 'var(--neon-cyan)');
+            }
+        });
+
+        // Neon mode
+        btn.neon.addEventListener('click', () => {
+            game.neonActive = !game.neonActive;
+            document.body.style.filter = game.neonActive 
+                ? 'hue-rotate(30deg) saturate(1.5)' 
+                : '';
+            
+            if (game.neonActive) {
+                unlockAchievement('neon');
+                showMessage('🐵 MODO MONO NEÓN', 'var(--neon-orange)');
+            }
+        });
+
+        // Restart
+        btn.restart.addEventListener('click', () => location.reload());
+
+        // Choice buttons
+        document.querySelectorAll('.choice-btn').forEach(b => {
+            b.addEventListener('click', () => {
+                handleChoice(b.dataset.choice, b.dataset.points);
+            });
+        });
+
+        // Click counter for monkey rain
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.ctrl-btn') || 
+                e.target.closest('.choice-btn') || 
+                e.target.closest('.splash-btn')) {
+                return;
+            }
+
+            game.clickCount++;
+            if (game.clickCount >= 7) {
+                triggerMonkeyRain();
+                game.clickCount = 0;
+            }
+        });
+
+        // Touch counter
+        document.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.ctrl-btn') || 
+                e.target.closest('.choice-btn') || 
+                e.target.closest('.splash-btn')) {
+                return;
+            }
+
+            game.clickCount++;
+            if (game.clickCount >= 7) {
+                triggerMonkeyRain();
+                game.clickCount = 0;
+            }
+        }, { passive: true });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Secret word for monkey power
+            game.secretWord += e.key.toUpperCase();
+            if (game.secretWord.includes('MONO')) {
+                triggerFlash('var(--neon-orange)');
+                document.body.style.animation = 'globalGlitch 0.8s';
+                showMessage('🐵 ¡PODER DEL MONO ACTIVADO!', 'var(--neon-orange)');
+                game.score += 100;
+                updateHUD();
+                setTimeout(() => document.body.style.animation = '', 800);
+                game.secretWord = '';
+            }
+            if (game.secretWord.length > 10) {
+                game.secretWord = game.secretWord.slice(-6);
+            }
+
+            // Matrix toggle
+            if (e.ctrlKey && e.key.toLowerCase() === 'm') {
+                e.preventDefault();
+                toggleMatrix();
+            }
+        });
+    }
+
+/* ============================================
+   GLITCH ANIMATION
+   ============================================ */
+    const glitchStyle = document.createElement('style');
+    glitchStyle.textContent = `
+        @keyframes globalGlitch {
+            0%, 100% { filter: none; }
+            20% { filter: blur(2px) hue-rotate(20deg); }
+            40% { filter: blur(1px) hue-rotate(-20deg); }
+            60% { filter: blur(0px) hue-rotate(10deg); }
+            80% { filter: blur(3px) hue-rotate(-10deg); }
+        }
+    `;
+    document.head.appendChild(glitchStyle);
+
+/* ============================================
+   INITIALIZATION
+   ============================================ */
+    function init() {
+        initParticles();
+        setupEvents();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+    // Visibility change handler
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            if (game.matrixActive) stopMatrix();
+        } else {
+            if (game.matrixActive) startMatrix();
+        }
+    });
+
+})();
+</script>
+
+</body>
+</html>
